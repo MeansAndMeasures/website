@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fields,validateIdentity,changeIdentity,getRecords,reviewRecord,ServiceError} from '../src/lib/server/services.js';
+import {verifyAccess,allowedMutation} from '../src/lib/server/access.js';
+const owner={role:'owner',email:'owner@example.test'};
+test('approved identity content is retained verbatim',()=>{const input=Object.fromEntries(fields.map(([key])=>[key,' '+key+' \n']));assert.deepEqual(validateIdentity(input),input);delete input.mission;assert.throws(()=>validateIdentity(input),ServiceError);});
+test('service operations independently require owner authorization',async()=>{await assert.rejects(()=>getRecords({},null),{status:403});await assert.rejects(()=>changeIdentity({},null,{}),{status:403});});
+test('record selection rejects arbitrary table names and invalid identifiers',async()=>{await assert.rejects(()=>getRecords({},owner,{kind:'__proto__'}),{status:400});await assert.rejects(()=>getRecords({},owner,{id:'1; DROP TABLE a'}),{status:400});await assert.rejects(()=>reviewRecord({},owner,{kind:'intake',id:'1',status:'invalid'}),{status:400});});
+test('stale revisions roll back rather than overwrite',async()=>{const queries=[];const db={async query(sql){queries.push(sql);return{rows:[{draft_revision:'00000000-0000-4000-8000-000000000002'}]};}};await assert.rejects(()=>changeIdentity(db,owner,{action:'publish',expected:'00000000-0000-4000-8000-000000000001'}),{status:409});assert.equal(queries.at(-1),'ROLLBACK');});
+test('unsigned requests and cross-origin mutations are rejected',async()=>{assert.equal(await verifyAccess(new Request('https://admin.example.test'),{}),null);assert.equal(allowedMutation(new Request('https://admin.example.test',{method:'POST',headers:{origin:'https://other.example.test'}})),false);assert.equal(allowedMutation(new Request('https://admin.example.test',{method:'POST',headers:{origin:'https://admin.example.test'}})),true);});

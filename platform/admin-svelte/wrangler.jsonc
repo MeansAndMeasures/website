@@ -1,0 +1,20 @@
+{
+  "name": "meansandmeasures-admin",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "ACCESS_AUD": "fdd889871f925073d019399cf798d6dcadcf784d061f07c6182cab7f5535008e",
+    "ACCESS_ISSUER": "https://civicbrands.cloudflareaccess.com",
+    "OWNER_EMAIL": "brian@meansandmeasures.com"
+  },
+  "routes": [
+    {
+      "pattern": "admin.meansandmeasures.com",
+      "custom_domain": true
+    }
+  ]
+}
