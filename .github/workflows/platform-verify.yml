@@ -1,7 +1,7 @@
 name: Verify web platform
 on:
   push:
-    branches: [platform-redevelopment]
+    branches: [Prime, platform-redevelopment]
     paths: ['platform/**', '.github/workflows/platform-verify.yml']
   workflow_dispatch:
 permissions:
