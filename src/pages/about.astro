@@ -6,26 +6,64 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         title="About — Means+Measures"
         description="Means+Measures holds to two things: equity of means and equality of measures. Institutions bear responsibility down through systems; authority rises up through people."
 >
-    <section class="section">
-        <h1 class="hero-title">
-            Equity of means. Equality of measures.
-        </h1>
-        <hr class="gold-bar" />
-
+    <section class="section" aria-labelledby="about-title">
         <div class="measure">
+            <h1 id="about-title">About Means+Measures</h1>
+            <p class="mm-type-institutional">Motto</p>
+            <p class="hero-title">for the commons</p>
+            <hr class="gold-bar" />
+            <nav aria-label="On this page">
+                <ul>
+                    <li><a href="#about-purpose">Purpose</a></li>
+                    <li><a href="#about-vision">Vision</a></li>
+                    <li><a href="#about-mission">Mission</a></li>
+                    <li><a href="#about-byline">Governing byline</a></li>
+                    <li><a href="#about-directions">Tagline</a></li>
+                    <li><a href="#about-entity">Institutional identities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <section class="section section--compact" aria-labelledby="about-purpose">
+        <div class="measure">
+            <h2 id="about-purpose">Purpose</h2>
+            <p>to advance the capacity of the commons via expansion of the capabilities to equitably influence institutions</p>
+        </div>
+    </section>
+
+    <section class="section section--compact" aria-labelledby="about-vision">
+        <div class="measure">
+            <h2 id="about-vision">Vision</h2>
+            <p>A society in which the institutions that shape people’s lives are accessible to their participation, responsive to their influence, and accountable for their impacts; where institutional responsibility and constituent authority operate reciprocally, the means of participation are equitably accessible, and the measures of institutional impact are applied without regard to privilege or standing.</p>
+        </div>
+    </section>
+
+    <section class="section section--compact" aria-labelledby="about-mission">
+        <div class="measure">
+            <h2 id="about-mission">Mission</h2>
+            <p>To develop, advance, and disseminate the intellectual, technical, and institutional capabilities through which people understand, participate in, evaluate, and shape institutions and equitably exercise constituent authority; and to strengthen the capabilities of institutions to serve the commons, effectively fulfill their responsibilities, and remain accountable for their impacts.</p>
+        </div>
+    </section>
+
+    <section class="section section--compact" aria-labelledby="about-byline">
+        <div class="measure">
+            <h2 id="about-byline">Governing byline</h2>
+            <p><strong>Equity of means. Equality of measures.</strong></p>
             <dl class="principles">
                 <dt>Equity of means</dt>
-                <dd>That lack of privilege is not lack of access.</dd>
+                <dd>lack of privilege is not lack of access.</dd>
 
                 <dt>Equality of measures</dt>
-                <dd>That impacts are judged on their own merits, not the standing of those responsible.</dd>
+                <dd>impacts are judged on their own merits, not the standing of those responsible.</dd>
             </dl>
         </div>
     </section>
 
     <section class="section section--compact" aria-labelledby="about-directions">
         <div class="measure">
-            <h2 id="about-directions">Down through systems. Up through people.</h2>
+            <h2 id="about-directions">Tagline</h2>
+            <p><strong>Down through systems. Up through people.</strong></p>
 
             <p>
                 Institutions bear responsibility down through systems for making the means of participation accessible.
@@ -50,11 +88,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <section class="section section--compact section--column" aria-labelledby="about-entity">
         <div class="measure">
-            <h2 id="about-entity">The organization</h2>
+            <h2 id="about-entity">Institutional identities</h2>
 
             <p>
                 Means+Measures is the public name of Means and Measures LLC. It continues the work previously published as CivicBrands by BJL13 Enterprise Solutions LLC. The work is editorial, infrastructural, and document-forward.
             </p>
+
+            <dl class="entry-meta">
+                <dt>Public name</dt>
+                <dd>Means+Measures</dd>
+                <dt>Legal name</dt>
+                <dd>Means and Measures LLC</dd>
+                <dt>Entity type</dt>
+                <dd>Missouri limited liability company</dd>
+                <dt>Historical public identity</dt>
+                <dd>CivicBrands</dd>
+                <dt>Employer identification number (EIN)</dt>
+                <dd>39-2829761</dd>
+                <dt>Official domain</dt>
+                <dd><a href="https://meansandmeasures.com">meansandmeasures.com</a></dd>
+                <dt>Decentralized identifier (DID)</dt>
+                <dd><a href="/.well-known/did.json">did:web:meansandmeasures.com</a></dd>
+                <dt>Private enterprise number (PEN)</dt>
+                <dd>64875</dd>
+                <dt>Enterprise object identifier (OID)</dt>
+                <dd>1.3.6.1.4.1.64875</dd>
+                <dt>Public key infrastructure (PKI)</dt>
+                <dd>Means+Measures Root CA 01</dd>
+                <dt>Issuing certificate authority</dt>
+                <dd>Means+Measures AD Issuing CA 01</dd>
+            </dl>
 
             <p>
                 Entity facts, identifiers, and capability documents are on the <a href="/procurement">procurement</a> page.
