@@ -1,3 +1,5 @@
+> **Architecture decision, 2026-12-01:** [ADR 001](adr/001-sveltekit-postgresql.md) selects SvelteKit and PostgreSQL as the target. The implementation described below is the preserved transitional prototype; it is not the target architecture.
+
 # Means+Measures web platform redevelopment
 
 This branch preserves the existing Astro public website and adds independently deployable native Web API Workers. The administrative app uses server-rendered semantic HTML and progressive form submission rather than adding a frontend framework before a need for it is established.
