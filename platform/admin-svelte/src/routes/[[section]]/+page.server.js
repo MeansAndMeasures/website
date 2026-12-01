@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { error,fail,redirect } from '@sveltejs/kit';
-import {withDb} from '#lib/server/db.js';
-import {fields,getOverview,getIdentity,changeIdentity,getRecords,reviewRecord,getAudit,getUsers,ServiceError} from '#lib/server/services.js';
+import {withDb} from '../../lib/server/db.js';
+import {fields,getOverview,getIdentity,changeIdentity,getRecords,reviewRecord,getAudit,getUsers,ServiceError} from '../../lib/server/services.js';
 export async function load({params,locals,url}){
   const section=params.section||'overview',user=locals.user;
   if(!['overview','identity','records','audit','users','site'].includes(section))error(404,'Not found');

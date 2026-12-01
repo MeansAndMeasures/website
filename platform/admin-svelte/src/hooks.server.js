@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { verifyAccess,allowedMutation } from '#lib/server/access.js';
+import { verifyAccess,allowedMutation } from './lib/server/access.js';
 export async function handle({event,resolve}){
   const user=await verifyAccess(event.request,env);
   const denied=(status,title)=>new Response(JSON.stringify({type:'about:blank',title,status}),{status,headers:{'content-type':'application/problem+json','cache-control':'no-store','x-robots-tag':'noindex'}});
