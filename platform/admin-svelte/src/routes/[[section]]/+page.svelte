@@ -2,7 +2,6 @@
   import { enhance } from '$app/forms';
   let { data, form } = $props();
   const titles={overview:'Overview',identity:'Corporate identity',records:'Records',users:'Users',site:'Site maintenance',audit:'Audit history'};
-  let preview = $state('none');
   let pending = $state(false);
   const enhanced=()=>{pending=true;return async({update})=>{try{await update();}finally{pending=false;}}};
 </script>
@@ -23,9 +22,8 @@
   </form>
   <form method="POST" use:enhance={enhanced}><input type="hidden" name="action" value="publish"><input type="hidden" name="expected" value={data.result.draft_revision}><button disabled={pending}>Set saved draft as published revision</button></form>
   <p>The public site will consume the published revision after validated integration.</p>
-  <button type="button" onclick={()=>preview=preview==='draft'?'none':'draft'} aria-expanded={preview==='draft'}>Preview saved draft</button>
-  <button type="button" onclick={()=>preview=preview==='published'?'none':'published'} aria-expanded={preview==='published'}>Preview published revision</button>
-  {#if preview!=='none'}<section aria-label="Identity preview"><h2>{preview==='draft'?'Saved draft':'Published revision'}</h2>{#each data.fields as [key,label]}<h3>{label}</h3><p>{(preview==='draft'?data.result.content:data.result.published)[key]}</p>{/each}</section>{/if}
+  <details><summary>Preview saved draft</summary><section aria-label="Draft preview">{#each data.fields as [key,label]}<h3>{label}</h3><p>{data.result.content[key]}</p>{/each}</section></details>
+  <details><summary>Preview published revision</summary><section aria-label="Published preview">{#each data.fields as [key,label]}<h3>{label}</h3><p>{data.result.published[key]}</p>{/each}</section></details>
   <h2>Revision history</h2><div class="scroll"><table><thead><tr><th scope="col">Created</th><th scope="col">Actor</th><th scope="col">Revision</th><th scope="col">Restore</th></tr></thead><tbody>{#each data.result.history as row}<tr><td>{row.created_at}</td><td>{row.actor}</td><td>{row.id}</td><td><form method="POST" use:enhance={enhanced}><input type="hidden" name="action" value="restore"><input type="hidden" name="expected" value={data.result.draft_revision}><input type="hidden" name="revision" value={row.id}><button disabled={pending}>Restore as draft</button></form></td></tr>{/each}</tbody></table></div>
 {:else if data.section==='records'}
   <p><a href="/records?kind=intake">Intake</a> · <a href="/records?kind=suggestion">Suggestions</a></p>
