@@ -1,7 +1,7 @@
 name: Verify SvelteKit administration
 on:
   push:
-    branches: [platform-redevelopment]
+    branches: [Prime, platform-redevelopment]
     paths: ['platform/admin-svelte/**', '.github/workflows/platform-svelte-verify.yml']
   workflow_dispatch:
 permissions:
