@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
-import {withDb} from '#lib/server/db.js';
-import {getIdentity,changeIdentity,getOverview,getRecords,reviewRecord,getAudit,getUsers,ServiceError} from '#lib/server/services.js';
+import {withDb} from '../../../../lib/server/db.js';
+import {getIdentity,changeIdentity,getOverview,getRecords,reviewRecord,getAudit,getUsers,ServiceError} from '../../../../lib/server/services.js';
 const json=(data,status=200,type='application/json')=>new Response(JSON.stringify(data),{status,headers:{'content-type':type,'cache-control':'no-store'}});
 const problem=(status,title)=>json({type:'about:blank',status,title},status,'application/problem+json');
 export async function GET({params,url,locals}){
