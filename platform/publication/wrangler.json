@@ -1,0 +1,20 @@
+{
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "name": "meansandmeasures-publication",
+  "main": "worker.mjs",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "meansandmeasures-platform",
+      "database_id": "0cefa299-44fd-45cc-b988-27eff6709866"
+    }
+  ],
+  "services": [
+    {
+      "binding": "WEBSITE",
+      "service": "website"
+    }
+  ]
+}
