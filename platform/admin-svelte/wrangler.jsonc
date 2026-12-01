@@ -16,5 +16,11 @@
       "pattern": "admin.meansandmeasures.com",
       "custom_domain": true
     }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "718ed766b23e4137bb56b38b89af5740"
+    }
   ]
 }
