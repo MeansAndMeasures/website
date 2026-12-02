@@ -4,9 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run setup && astro build && npm --prefix platform/admin-svelte run build",
     "preview": "astro preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && npm --prefix platform/admin-svelte run deploy:built && wrangler deploy",
+    "setup": "npm ci && npm --prefix platform/admin-svelte install --no-audit --no-fund",
+    "dev:admin": "npm --prefix platform/admin-svelte run dev"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260719.1",
