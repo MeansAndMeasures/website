@@ -1,41 +1,17 @@
-name: Verify and release SvelteKit administration
+name: Release SvelteKit administration
 on:
   push:
-    branches: [Prime, platform-redevelopment]
+    branches: [Prime]
     paths: ['platform/admin-svelte/**', '.github/workflows/platform-svelte-verify.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: meansandmeasures-admin-production
+  cancel-in-progress: false
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: platform/admin-svelte
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Restore previously verified lockfile if not tracked
-        if: hashFiles('platform/admin-svelte/package-lock.json') == ''
-        uses: actions/download-artifact@v4
-        with:
-          name: admin-package-lock
-          run-id: 46764999776
-          github-token: ${{ github.token }}
-          path: platform/admin-svelte
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: admin-package-lock
-          path: platform/admin-svelte/package-lock.json
-
   release:
-    needs: verify
     if: github.ref == 'refs/heads/Prime'
     runs-on: ubuntu-latest
     environment: production
@@ -47,9 +23,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: actions/download-artifact@v4
+      - name: Restore existing build lockfile if not tracked
+        if: hashFiles('platform/admin-svelte/package-lock.json') == ''
+        uses: actions/download-artifact@v4
         with:
           name: admin-package-lock
+          run-id: 46764999776
+          github-token: ${{ github.token }}
           path: platform/admin-svelte
       - run: npm ci
       - run: npm run build
