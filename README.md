@@ -3,7 +3,7 @@
 Public website, KC resource navigation and exports, research/artifact publishing,
 contact intake, and the private Kansas notary journal. Astro renders the site on
 Cloudflare Workers; `wrangler.jsonc` targets `meansandmeasures.com` and
-`www.meansandmeasures.com`. Development branch: `Prime`.
+`www.meansandmeasures.com`. Production branch: `Prime`.
 
 ## Structure
 
@@ -47,17 +47,16 @@ every page (the Find button, or `/`) and sits inline on the 404 page.
 masters for the header, icons and error page. Regenerate them from the masters
 when the masters change; do not edit them by hand.
 
-## Development and checks
+## Development and deployment
 
-Use Node.js 24 or a newer supported even-numbered release with npm. 
-Install locked dependencies with `npm ci`; 
-build-tool
-script approvals are in `.npmrc`. 
-`npm run dev` serves the local site at port 4321.
-`npm run build` generates the production Worker and assets; 
-`npm run preview` previews the built application. 
-`node --test tests/*.test.mjs` runs departure and intake regressions. 
-`node --check public/notary/app.js` checks journal syntax.
+From the repository root, using Node.js 24 and npm:
+
+```sh
+git pull --ff-only origin Prime
+npm run deploy
+```
+
+The root deployment command installs dependencies, builds the public Astro application and the SvelteKit administration application, and deploys both directly with Wrangler. Wrangler uses your local Cloudflare login; if necessary it prompts for authentication. There is no GitHub Actions release pipeline. `npm run build` builds both applications without publishing. `npm run setup` installs dependencies for local development; `npm run dev` starts the public site and `npm run dev:admin` starts administration from the root. The public application retains its existing D1 endpoints until their PostgreSQL replacements are implemented. Administration uses the production Hyperdrive binding.
 
 After changing bindings, run
 `npx wrangler types src/worker-configuration.d.ts --include-runtime false`.
@@ -83,7 +82,6 @@ returns the latest 250 submissions with notification status. Keep exports privat
 KC suggestions have a separate export token and review workflow.
 
 ## Notary journal
-[![Verify Kansas Notary Journal](https://github.com/MeansAndMeasures/website/actions/workflows/notary-verify.yml/badge.svg)](https://github.com/MeansAndMeasures/website/actions/workflows/notary-verify.yml)
 
 `public/notary/` contains the browser UI; 
 `/api/notary/records` stores encrypted records in D1. 
@@ -99,22 +97,4 @@ slugs and source references. Follow neighboring TypeScript/Astro conventions
 (four-space indentation in most application files); no formatter/linter script
 is configured. Explain behavior, validation and remaining limits in pull requests.
 
-Check the intended account and pending migrations with `npx wrangler whoami` and
-`npx wrangler d1 migrations list meansandmeasures-intake --remote`. Apply only
-reviewed schema changes. `npm run deploy` rebuilds and deploys; bare `wrangler deploy`
-can publish an older build. Verify affected public routes and bindings afterward.
-The existing notary GitHub workflow builds and deploys selected journal/migration
-changes on `Prime`; inspect workflow results after a matching push.
-
-### Rotate the deployment token through GitHub OAuth
-
-Use GitHub CLI's OAuth login flow and the repository script to update
-`CLOUDFLARE_API_TOKEN` without copying the token into shell history.
-
-1. Authenticate with GitHub CLI OAuth: `gh auth login`.
-2. Run `node scripts/set-cloudflare-token.mjs` from this repository root.
-3. Paste the new Cloudflare API token when prompted (input is masked).
-
-The script verifies token validity and account access before updating the
-repository secret. To target a different repository, pass `owner/name` as the
-first argument.
+Deploy from the root using `npm run deploy`. The existing database and unrelated Workers are not reset or migrated by this command. GitHub is the source repository, not a deployment service.

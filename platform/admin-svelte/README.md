@@ -4,11 +4,11 @@ Target implementation under ADR 001 and ADR 002. SvelteKit 3 uses the Cloudflare
 
 The dedicated application role is `platform_admin_app`, scoped to the `platform` and `submissions` schemas; it is not a database owner and has no journal schema access.
 
-Production Hyperdrive `meansandmeasures-website-admin` (`718ed766b23e4137bb56b38b89af5740`) was created by the owner and verified. The `HYPERDRIVE` binding is now configured in wrangler.jsonc. Credentials remain in Cloudflare; no connection string or password belongs in Git. Prime releases use the existing production Cloudflare deployment credentials after verification.
+Production Hyperdrive `meansandmeasures-website-admin` (`718ed766b23e4137bb56b38b89af5740`) was created by the owner and verified. The `HYPERDRIVE` binding is now configured in wrangler.jsonc. Credentials remain in Cloudflare; no connection string or password belongs in Git. Deployment uses the operator's local Wrangler Cloudflare authentication from the repository root.
 
-The owner-only Access application already exists. The app verifies signed Access assertions for its audience and owner email. Principal enrollment, full content/document management, live ingress controls, publication service cutover, separate journal service, and production release remain outstanding.
+The owner-only Access application already exists. The app verifies signed Access assertions for its audience and owner email. Principal enrollment, full content/document management, live ingress controls, publication service cutover, separate journal service, and production deployment remain outstanding.
 
-Build with Node 24. Verify dependencies and commit a generated package lock before any deployment. CI tests, builds, and releases the SvelteKit Worker on Prime after verification. Runtime authentication and database integration still require live verification.
+Use Node.js 24. From `/website`, run `npm run deploy` to install, build and publish both applications directly. `npm run build` builds both without publishing. There is no GitHub Actions release workflow.
 
 ## Production target
 
