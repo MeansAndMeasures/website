@@ -41,6 +41,7 @@ export const GET: APIRoute = async () => {
         "kc/neighborhoods",
         "kc/newcomers",
         "kc/property",
+        "kc/suggest",
         "kc/taxes",
         "kc/transit",
         "kc/utilities",
