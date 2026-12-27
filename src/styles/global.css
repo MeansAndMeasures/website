@@ -1418,6 +1418,16 @@ span.pgp-fingerprint code {
     }
 }
 
+/* The homepage shares one screen with the footer, so its band is the slim one
+   and the footer's own padding is tighter. */
+body:has(.stage) .site-footer .mm-band {
+    --mm-band-height: 2.75rem;
+}
+
+body:has(.stage) .site-footer__inner {
+    padding-block: var(--mm-space-3);
+}
+
 /* =========================================
    ENTRY META (definition lists of facts)
    Surface component: surface color, radius-md, space-4 padding, edge shadow.

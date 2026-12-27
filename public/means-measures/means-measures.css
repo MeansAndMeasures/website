@@ -161,6 +161,41 @@
 :where(img.mm-logo-plate-68) { background-color: rgb(245 182 15 / 0.68); }
 :where(img.mm-logo-plate-82) { background-color: rgb(245 182 15 / 0.82); }
 
+/* Band: the brand motif for the top or foot of a page. Navy, gold and gold-tint blocks
+   on a gray rail; gold pluses gather toward the gold block. Decorative: aria-hidden, no text.
+   One height drives everything: blocks 11 parts, rail 3 parts. */
+:where(.mm-band) {
+  --mm-band-height: 5.5rem;
+  position: relative;
+  overflow: hidden;
+  box-sizing: content-box;
+  block-size: var(--mm-band-height);
+  border-block: 0 solid var(--mm-identity-technical);
+  border-block-end-width: calc(var(--mm-band-height) * 3 / 11);
+  background: linear-gradient(90deg,
+    var(--mm-identity-institutional) 55%,
+    var(--mm-identity-interface) 55%,
+    var(--mm-identity-interface) 68.333%,
+    rgb(245 182 15 / 0.18) 68.333%);
+  background-clip: padding-box;
+  print-color-adjust: exact;
+}
+:where(.mm-band--slim) { --mm-band-height: 2.75rem; }
+:where(.mm-band > svg) {
+  position: absolute;
+  inset-block: 0;
+  right: 45%;
+  block-size: 100%;
+  inline-size: calc(var(--mm-band-height) * 6);
+  fill: var(--mm-identity-interface);
+}
+/* At the foot the band is mirrored: the rail meets the page, the blocks run off the bottom edge. */
+:where(.mm-band--foot) {
+  border-block-start-width: calc(var(--mm-band-height) * 3 / 11);
+  border-block-end-width: 0;
+}
+:where(.mm-band--foot > svg) { transform: scaleY(-1); }
+
 @media (forced-colors: active) {
   :where(.mm, [data-mm-theme]) {
     --mm-canvas: Canvas;

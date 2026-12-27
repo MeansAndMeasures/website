@@ -30,7 +30,9 @@ if (stage) {
         const footerHeight = footer ? footer.offsetHeight : 0;
         stage.style.setProperty("--stage-header", `${headerHeight}px`);
         stage.style.setProperty("--stage-footer", `${footerHeight}px`);
-        const room = window.innerHeight - headerHeight - footerHeight;
+        // The footer band does not count against the one-screen fit.
+        const bandHeight = footer?.querySelector(".mm-band")?.offsetHeight ?? 0;
+        const room = window.innerHeight - headerHeight - footerHeight + bandHeight;
         stage.classList.toggle("stage--fit", room >= window.innerHeight * (2 / 3));
     };
     fit();
