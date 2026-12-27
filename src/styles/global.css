@@ -847,7 +847,7 @@ main:has(> .stage) ~ .site-footer {
     .stage__mark {
         display: block;
         grid-area: mark;
-        align-self: center;
+        align-self: start;
         justify-self: end;
         inline-size: min(100%, 28rem);
     }
@@ -857,6 +857,7 @@ main:has(> .stage) ~ .site-footer {
     }
 
     .stage--live .stage__mark {
+        align-self: center;
         inline-size: auto;
     }
 
