@@ -233,11 +233,11 @@ main > .section:last-child {
     content: "← " / "";
 }
 
-/* 1600px and wider: prose-only sections, and any section marked
+/* 1024px and wider: prose-only sections, and any section marked
    .section--column, sit two across instead of leaving the right half of the
    page empty. Everything else still spans the full width. Line length stays
    at --measure. */
-@media (width >= 100rem) {
+@media (width >= 64rem) {
     main:has(> .section--compact, > .section--column) {
         box-sizing: border-box;
         width: min(100% - 2 * var(--gutter), var(--page-max));
@@ -583,26 +583,31 @@ main > .section:last-child {
     padding-block: var(--mm-space-6);
 }
 
-/* Live only where the header, frame, and footer fit one screen (/lib/stage.js
-   decides): the header and footer hold still and scrolling moves through the
-   statements. The frame takes the height they leave. Type and spacing inside it
-   are sized from that height (--fu is 1% of it) as well as the width. Every
-   other screen gets the statements as ordinary content. */
+/* The pinned frame is the whole visible screen, whatever the browser bars
+   leave. /lib/stage.js sizes each statement to it, and drops back to ordinary
+   content only where a statement cannot fit at a readable size. */
 .stage--live {
+    --stage-frame: 100dvh;
+    --fu: 1svh;
+}
+
+/* Where the header and footer also fit (.stage--fit, set by /lib/stage.js),
+   both hold still and the frame takes the height between them. */
+.stage--fit {
     --stage-frame: calc(100svh - var(--stage-header, 0px) - var(--stage-footer, 0px));
     --fu: calc(var(--stage-frame) / 100);
 }
 
-.stage--live .stage__frame {
+.stage--fit .stage__frame {
     top: var(--stage-header, 0px);
 }
 
-body:has(.stage--live) .site-header {
+body:has(.stage--fit) .site-header {
     position: sticky;
     top: 0;
 }
 
-body:has(.stage--live) .site-footer {
+body:has(.stage--fit) .site-footer {
     position: sticky;
     bottom: 0;
 }
@@ -610,6 +615,8 @@ body:has(.stage--live) .site-footer {
 .stage--live .stage__frame {
     block-size: var(--stage-frame);
     padding-block: min(var(--mm-space-6), calc(var(--fu) * 4.5));
+    /* Until the header has scrolled away, keep the content above the fold. */
+    padding-block-end: calc(min(var(--mm-space-6), calc(var(--fu) * 4.5)) + var(--stage-lead, 0px));
     row-gap: min(var(--mm-space-5), calc(var(--fu) * 3));
 }
 
@@ -646,6 +653,55 @@ body:has(.stage--live) .site-footer {
 
 .stage--live .eyebrow {
     margin-block-end: min(var(--mm-space-3), calc(var(--fu) * 1.5));
+}
+
+/* One column: the name at the top, the index at the foot, and the statement
+   in the rest of the screen, its type scaled to fill it (--fit, set per
+   statement by /lib/stage.js). */
+@media (width < 64rem) {
+    .stage--live .stage__frame {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "identity"
+            "slides"
+            "index";
+        align-content: stretch;
+        padding-block: var(--mm-space-4) calc(var(--mm-space-5) + var(--stage-lead, 0px));
+    }
+
+    .stage--live .stage__slides {
+        align-content: center;
+        align-items: center;
+    }
+
+    .stage--live :is(.stage__lede, .stage__claim, .stage__evidence, .stage__closing) {
+        max-inline-size: none;
+    }
+
+    .stage--live .stage__lede {
+        font-size: calc(1.375rem * var(--fit, 1));
+    }
+
+    .stage--live .stage__claim {
+        font-size: calc(1.75rem * var(--fit, 1));
+    }
+
+    .stage--live .stage__closing {
+        font-size: calc(1.5rem * var(--fit, 1));
+    }
+
+    .stage--live .stage__evidence {
+        font-size: calc(1.0625rem * (0.5 + var(--fit, 1) / 2));
+    }
+
+    .stage--live :is(.eyebrow, .stage__exit, .stage__cue, .home-actions__second) {
+        font-size: calc(var(--mm-size-ui) * (0.5 + var(--fit, 1) / 2));
+    }
+}
+
+/* Nothing crossfades until the first statement is in place. */
+.stage--live:not(.stage--ready) :is(.stage__slide, .stage__rule) {
+    transition: none;
 }
 
 /* No band of page background between the stage and the footer. */
@@ -1155,9 +1211,8 @@ span.pgp-fingerprint code {
     padding-block: var(--mm-space-3);
 }
 
-/* Logo and the current page's name. The name's row is always there, so the
-   navigation never moves when a page has no name (the homepage) or a longer
-   one; a name too long for the space ends in an ellipsis. */
+/* Logo and the current page's name. The name's row is always there, so a page
+   without a name (the homepage) keeps the same header. */
 .site-header__identity {
     display: flex;
     align-items: center;
@@ -1185,6 +1240,15 @@ span.pgp-fingerprint code {
 .site-header__title:empty {
     border-inline-start: 0;
     padding-inline-start: 0;
+}
+
+/* Side by side, the navigation wraps before a page name is cut off; only a
+   very long name ends in an ellipsis. */
+@media (width > 52rem) {
+    .site-header__identity {
+        flex: 1 0 auto;
+        max-inline-size: 60%;
+    }
 }
 
 .site-header__mark {

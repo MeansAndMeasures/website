@@ -25,9 +25,10 @@ statement beside them crossfades in place, one per scroll step: the intro with
 the primary action, the two principles, the two directions (each draws its
 rule down or up), and the close. The halves of the tagline and a four-item
 index jump to their statement; the index line fills with progress; arrow keys
-step through. Behaviour is `public/lib/stage.js` (static file, CSP). Where the
-header, frame and footer do not fit one screen (phones), and without script, the
-statements follow one another as ordinary content. Do not add link
+step through. Behaviour is `public/lib/stage.js` (static file, CSP). Each
+statement is sized to fill the visible screen. Where one cannot fit at a
+readable size, and without script, the statements follow one another as
+ordinary content. Do not add link
 lists, tiles or a search field to it.
 
 The finder (`src/components/SiteFinder.astro`) is opened from the header on
