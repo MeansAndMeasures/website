@@ -1,9 +1,11 @@
-// Homepage stage: the frame holds still while the page scrolls, and the
-// statement in it changes with scroll position, crossfading in place.
+// Homepage stage: where the header, the statement frame and the footer fit one
+// screen, the frame holds still while the page scrolls and the statement in it
+// changes with scroll position, crossfading in place. On every other screen the
+// statements follow one another as ordinary content.
 // Static module because the site CSP allows only same-origin script files.
 //
 // Without this file the statements render one after another as ordinary
-// content. With it, [data-stage] gets .stage--live, the frame pins, and
+// content. With it, a screen that fits gets .stage--live on [data-stage], and
 // [data-active] marks the current statement.
 
 const stage = document.querySelector("[data-stage]");
@@ -17,12 +19,14 @@ if (stage) {
     const count = slides.length;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    stage.classList.add("stage--live");
+    const live = () => stage.classList.contains("stage--live");
+    let current = -1;
+    let queued = false;
 
-    // The frame is sized around the header and footer (see global.css). When
-    // all three fit with the frame keeping at least two thirds of the screen,
-    // .stage--fit holds the header and footer still, so the homepage is one
-    // screen and scrolling only moves through the statements.
+    // The frame is sized around the header and footer (see global.css). The
+    // stage is live only when all three fit with the frame keeping at least two
+    // thirds of the screen: then the header and footer hold still too, and
+    // scrolling only moves through the statements.
     const header = document.querySelector(".site-header");
     const footer = document.querySelector(".site-footer");
     const fit = () => {
@@ -33,7 +37,14 @@ if (stage) {
         // The footer band does not count against the one-screen fit.
         const bandHeight = footer?.querySelector(".mm-band")?.offsetHeight ?? 0;
         const room = window.innerHeight - headerHeight - footerHeight + bandHeight;
-        stage.classList.toggle("stage--fit", room >= window.innerHeight * (2 / 3));
+        const fits = room >= window.innerHeight * (2 / 3);
+        stage.classList.toggle("stage--live", fits);
+        if (index) index.hidden = !fits;
+        if (!fits) {
+            current = -1;
+            delete stage.dataset.active;
+            slides.forEach((slide) => slide.removeAttribute("data-active"));
+        }
     };
     fit();
     if ("ResizeObserver" in window) {
@@ -42,16 +53,12 @@ if (stage) {
         if (footer) watch.observe(footer);
     }
     stage.style.setProperty("--stage-steps", String(count));
-    if (index) index.hidden = false;
-
-    let current = -1;
-    let queued = false;
 
     // One step between each pair of statements; the last arrives at the end.
     const stepLength = () => track.offsetHeight / Math.max(1, count - 1);
     const frame = stage.querySelector(".stage__frame");
     // Scroll position where the frame pins: the stage's top, less the frame's
-    // sticky offset (the header's height when .stage--fit holds it still).
+    // sticky offset (the header's height when the stage is live).
     const pinStart = () =>
         stage.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(frame).top) || 0);
 
@@ -72,6 +79,7 @@ if (stage) {
 
     function measure() {
         queued = false;
+        if (!live()) return;
         const offset = window.scrollY - pinStart();
         const progress = Math.min(1, Math.max(0, offset / (track.offsetHeight || 1)));
         stage.style.setProperty("--stage-progress", progress.toFixed(4));
@@ -80,8 +88,12 @@ if (stage) {
     }
 
     function goTo(step, smooth) {
-        const top = pinStart() + step * stepLength();
-        window.scrollTo({ top, behavior: smooth && !reduce.matches ? "smooth" : "auto" });
+        const behavior = smooth && !reduce.matches ? "smooth" : "auto";
+        if (!live()) {
+            slides[step].scrollIntoView({ behavior });
+            return;
+        }
+        window.scrollTo({ top: pinStart() + step * stepLength(), behavior });
     }
 
     window.addEventListener("scroll", () => {
@@ -99,7 +111,7 @@ if (stage) {
 
     // Arrow keys step through the statements while the stage is on screen.
     document.addEventListener("keydown", (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (!live() || event.altKey || event.ctrlKey || event.metaKey) return;
         const target = event.target;
         if (target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
         const offset = window.scrollY - pinStart();
@@ -118,7 +130,7 @@ if (stage) {
     // A keyboard user tabbing into a statement that is not showing brings it up.
     slides.forEach((slide, position) => {
         slide.addEventListener("focusin", () => {
-            if (position !== current) goTo(position, false);
+            if (live() && position !== current) goTo(position, false);
         });
     });
 

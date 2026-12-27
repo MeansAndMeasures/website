@@ -583,34 +583,26 @@ main > .section:last-child {
     padding-block: var(--mm-space-6);
 }
 
-/* The pinned frame leaves room for the footer (--stage-footer, measured by
-   /lib/stage.js), so the frame, the last statement, and the footer share one
-   screen. The frame never drops below 70% of the screen, so phones with a
-   tall footer keep readable statements. Type and spacing inside the frame
-   are sized from the frame's own height (--fu is 1% of it) as well as the
-   width, so everything scales with the screen rather than at fixed sizes. */
+/* Live only where the header, frame, and footer fit one screen (/lib/stage.js
+   decides): the header and footer hold still and scrolling moves through the
+   statements. The frame takes the height they leave. Type and spacing inside it
+   are sized from that height (--fu is 1% of it) as well as the width. Every
+   other screen gets the statements as ordinary content. */
 .stage--live {
-    --stage-frame: max(calc(100svh - var(--stage-footer, 0px)), 70svh);
+    --stage-frame: calc(100svh - var(--stage-header, 0px) - var(--stage-footer, 0px));
     --fu: calc(var(--stage-frame) / 100);
 }
 
-/* One screen: where the header, frame, and footer fit together (stage.js
-   decides and adds .stage--fit), the header and footer hold still and
-   scrolling only moves through the statements. */
-.stage--fit {
-    --stage-frame: calc(100svh - var(--stage-header, 0px) - var(--stage-footer, 0px));
-}
-
-.stage--fit .stage__frame {
+.stage--live .stage__frame {
     top: var(--stage-header, 0px);
 }
 
-body:has(.stage--fit) .site-header {
+body:has(.stage--live) .site-header {
     position: sticky;
     top: 0;
 }
 
-body:has(.stage--fit) .site-footer {
+body:has(.stage--live) .site-footer {
     position: sticky;
     bottom: 0;
 }
@@ -656,20 +648,8 @@ body:has(.stage--fit) .site-footer {
     margin-block-end: min(var(--mm-space-3), calc(var(--fu) * 1.5));
 }
 
-/* Portrait screens: narrower columns wrap more, so the statements take a
-   slightly smaller share of the frame. */
-@media (max-aspect-ratio: 3/4) {
-    .stage--live .stage__claim {
-        font-size: min(clamp(1.625rem, 1.15rem + 1.6vw, 2.75rem), calc(var(--fu) * 4.4));
-    }
-
-    .stage--live .stage__closing {
-        font-size: min(clamp(1.5rem, 1.15rem + 1.2vw, 2.375rem), calc(var(--fu) * 4.2));
-    }
-}
-
 /* No band of page background between the stage and the footer. */
-main:has(> .stage--live) ~ .site-footer {
+main:has(> .stage) ~ .site-footer {
     margin-top: 0;
 }
 
