@@ -655,50 +655,6 @@ body:has(.stage--fit) .site-footer {
     margin-block-end: min(var(--mm-space-3), calc(var(--fu) * 1.5));
 }
 
-/* One column: the name at the top, the index at the foot, and the statement
-   in the rest of the screen, its type scaled to fill it (--fit, set per
-   statement by /lib/stage.js). */
-@media (width < 64rem) {
-    .stage--live .stage__frame {
-        grid-template-rows: auto minmax(0, 1fr) auto;
-        grid-template-areas:
-            "identity"
-            "slides"
-            "index";
-        align-content: stretch;
-        padding-block: var(--mm-space-4) calc(var(--mm-space-5) + var(--stage-lead, 0px));
-    }
-
-    .stage--live .stage__slides {
-        align-content: center;
-        align-items: center;
-    }
-
-    .stage--live :is(.stage__lede, .stage__claim, .stage__evidence, .stage__closing) {
-        max-inline-size: none;
-    }
-
-    .stage--live .stage__lede {
-        font-size: calc(1.375rem * var(--fit, 1));
-    }
-
-    .stage--live .stage__claim {
-        font-size: calc(1.75rem * var(--fit, 1));
-    }
-
-    .stage--live .stage__closing {
-        font-size: calc(1.5rem * var(--fit, 1));
-    }
-
-    .stage--live .stage__evidence {
-        font-size: calc(1.0625rem * (0.5 + var(--fit, 1) / 2));
-    }
-
-    .stage--live :is(.eyebrow, .stage__exit, .stage__cue, .home-actions__second) {
-        font-size: calc(var(--mm-size-ui) * (0.5 + var(--fit, 1) / 2));
-    }
-}
-
 /* Nothing crossfades until the first statement is in place. */
 .stage--live:not(.stage--ready) :is(.stage__slide, .stage__rule) {
     transition: none;
@@ -762,6 +718,52 @@ main:has(> .stage) ~ .site-footer {
 
 .stage--live .stage__cue::after {
     content: " \2193";
+}
+
+/* One column: the name at the top, the index at the foot, and the statement
+   in the rest of the screen, its type scaled to fill it (--fit, set per
+   statement by /lib/stage.js). */
+@media (width < 64rem) {
+    .stage--live .stage__frame {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "identity"
+            "slides"
+            "index";
+        align-content: stretch;
+        padding-block: var(--mm-space-4) calc(var(--mm-space-5) + var(--stage-lead, 0px));
+    }
+
+    /* One cell the height of the space, so a taller statement that is not
+       showing cannot push the one that is. */
+    .stage--live .stage__slides {
+        grid-template-rows: minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .stage--live :is(.stage__lede, .stage__claim, .stage__evidence, .stage__closing) {
+        max-inline-size: none;
+    }
+
+    .stage--live .stage__lede {
+        font-size: calc(1.375rem * var(--fit, 1));
+    }
+
+    .stage--live .stage__claim {
+        font-size: calc(1.75rem * var(--fit, 1));
+    }
+
+    .stage--live .stage__closing {
+        font-size: calc(1.5rem * var(--fit, 1));
+    }
+
+    .stage--live .stage__evidence {
+        font-size: calc(1.0625rem * (0.5 + var(--fit, 1) / 2));
+    }
+
+    .stage--live :is(.eyebrow, .stage__exit, .stage__cue, .home-actions__second) {
+        font-size: calc(var(--mm-size-ui) * (0.5 + var(--fit, 1) / 2));
+    }
 }
 
 /* Down and up: a rule beside the statement that draws in its direction
