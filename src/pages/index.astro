@@ -1,40 +1,33 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const services = await getCollection("kcServices");
-
 // One screen. The name and the mark hold still; the doctrine moves through in
-// place as the visitor scrolls, one statement at a time, each with one line of
-// evidence and one way deeper. Behaviour: /lib/stage.js. Without script the
-// statements simply follow one another down the page.
+// place as the visitor scrolls, one statement at a time, each with one way
+// deeper. Behaviour: /lib/stage.js. Without script the statements simply follow
+// one another down the page.
 const steps = [
     {
         id: "means",
         label: "Equity of means",
         claim: "Lack of privilege is not lack of access.",
-        evidence: `A directory of ${services.length} services across nine counties says, before you go, whether you will need ID, insurance, or an appointment.`,
         exit: { href: "/systems", label: "See the systems" }
     },
     {
         id: "measures",
         label: "Equality of measures",
         claim: "Impacts are judged on their own merits, not the standing of those responsible.",
-        evidence: "Our federal comments are published whole, with their sources, so they can be checked without asking us.",
         exit: { href: "/artifacts", label: "Read the record" }
     },
     {
         id: "down",
         label: "Down through systems",
         claim: "Institutions bear responsibility down through systems for making the means of participation accessible.",
-        evidence: "We build the parts that carry it: information people can use, records that hold up to review, and AI governance that names who decides.",
         exit: { href: "/capabilities", label: "What we can build" }
     },
     {
         id: "up",
         label: "Up through people",
         claim: "Authority rises up through people who question, evaluate, and hold those institutions accountable.",
-        evidence: "So the work ships open: data free to mirror, listings anyone can correct, methods and limits stated.",
         exit: { href: "/work", label: "See the work" }
     }
 ];
@@ -84,7 +77,6 @@ const total = steps.length + 2;
                         {(item.id === "down" || item.id === "up") && <span class="stage__rule" aria-hidden="true"></span>}
                         <p class="eyebrow">{item.label}</p>
                         <h2 id={`claim-${item.id}`} class="stage__claim">{item.claim}</h2>
-                        <p class="stage__evidence">{item.evidence}</p>
                         <p class="stage__exit"><a href={item.exit.href}>{item.exit.label}</a></p>
                     </article>
                 ))}

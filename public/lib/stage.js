@@ -29,11 +29,10 @@ if (stage) {
     const footer = document.querySelector(".site-footer");
     const identity = stage.querySelector(".stage__identity");
     const frame = stage.querySelector(".stage__frame");
-    const oneColumn = window.matchMedia("(width < 64rem)");
     const smallest = 0.75;
-    const largest = 1.8;
+    const largest = 2.4;
 
-    // One column: scale each statement's type to the height left between the
+    // Scale each statement's type to the height left between the
     // name and the index. False when one cannot fit at the smallest size.
     function size(headerHeight) {
         const style = getComputedStyle(frame);
@@ -45,7 +44,8 @@ if (stage) {
             const space = position === 0 && !stage.classList.contains("stage--fit") ? room - headerHeight : room;
             const fitsAt = (scale) => {
                 slide.style.setProperty("--fit", scale.toFixed(3));
-                return slide.offsetHeight <= space;
+                // The width too: large type must not push a long word off the side.
+                return slide.offsetHeight <= space && slide.scrollWidth <= slide.clientWidth + 1;
             };
             if (fitsAt(largest)) return true;
             if (!fitsAt(smallest)) return false;
@@ -69,7 +69,7 @@ if (stage) {
         stage.classList.add("stage--live");
         stage.classList.toggle("stage--fit", room >= window.innerHeight * (2 / 3));
         if (index) index.hidden = false;
-        const fits = oneColumn.matches ? size(headerHeight) : frame.scrollHeight <= frame.clientHeight + 16;
+        const fits = size(headerHeight);
         if (!fits) {
             stage.classList.remove("stage--live", "stage--fit");
             if (index) index.hidden = true;
