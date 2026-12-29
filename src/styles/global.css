@@ -927,6 +927,15 @@ main:has(> .stage) ~ .site-footer {
     margin-bottom: 0;
 }
 
+/* About: the right column holds the mark's meaning, then the organization. */
+.about-aside > section + section {
+    margin-block-start: var(--mm-space-7);
+}
+
+.about-mark__close {
+    margin-block: var(--mm-space-5) 0;
+}
+
 .error-finder {
     max-inline-size: 30rem;
     margin-block: var(--mm-space-6);
