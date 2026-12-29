@@ -152,3 +152,5 @@ Node_modules*
 .idea
 
 .ds_store
+
+Icon\r
